@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Login to Your Blog</h1>
+    <p>Enter WordPress username and application password</p>
+  </header>
+
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="appPassword" placeholder="Application Password" required>
+    <button type="submit" class="create-btn">Login</button>
+  </form>
+</div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+loginForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  const username = document.getElementById("username").value;
+  const appPassword = document.getElementById("appPassword").value;
+
+  // Save credentials in sessionStorage (temporary)
+  sessionStorage.setItem("username", username);
+  sessionStorage.setItem("appPassword", appPassword);
+
+  // Redirect to index page
+  window.location = "index.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create / Edit Post</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Create / Edit Post</h1>
+    <button onclick="window.location='index.html'">Back to Blog</button>
+  </header>
+
+  <form id="postForm">
+    <input type="text" id="title" placeholder="Post Title" required>
+    <textarea id="content" placeholder="Post Content" required></textarea>
+    <button type="submit" class="create-btn">Save Post</button>
+  </form>
+</div>
+
+<script>
+const username = sessionStorage.getItem("username");
+const appPassword = sessionStorage.getItem("appPassword");
+
+if(!username || !appPassword){
+  alert("Please login first");
+  window.location="login.html";
+}
+
+const API_URL = "http://localhost/wordpress/wp-json/wp/v2/posts";
+const params = new URLSearchParams(window.location.search);
+const postId = params.get("id");
+
+const form = document.getElementById("postForm");
+const titleInput = document.getElementById("title");
+const contentInput = document.getElementById("content");
+
+// Load post for editing
+if(postId){
+  fetch(`${API_URL}/${postId}`,{
+    headers: {"Authorization":"Basic "+btoa(username+":"+appPassword)}
+  })
+  .then(res => res.json())
+  .then(post=>{
+    titleInput.value = post.title.rendered;
+    contentInput.value = post.content.rendered.replace(/(<([^>]+)>)/gi,"");
+  });
+}
+
+// Create / update post
+form.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const data = {
+    title:titleInput.value,
+    content:contentInput.value,
+    status:"publish"
+  };
+  const url = postId ? `${API_URL}/${postId}` : API_URL;
+  const method = postId ? "POST" : "POST";
+  const res = await fetch(url,{
+    method:method,
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Basic "+btoa(username+":"+appPassword)
+    },
+    body:JSON.stringify(data)
+  });
+  if(res.ok){
+    alert("Post saved!");
+    window.location="index.html";
+  } else {
+    alert("Error saving post");
+  }
+});
+</script>
+
+</body>
+</html>
