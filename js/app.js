@@ -1,4 +1,4 @@
-const API_URL =  "https://maryetta-nonevadible-valentine.ngrok-free.dev"    //  /wp-json/wp/v2/posts;
+const API_URL = "http://www.assignment22.infinityfree.me";   //  /wp-json/wp/v2/posts;
 fetch(API_URL)
   .then(res => res.json())
   .then(posts => {
@@ -72,4 +72,5 @@ function deletePost(id) {
     }
   }).then(() => location.reload());
 }
+
 
